@@ -1,12 +1,5 @@
 name: build
-on:
-  push:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: "Build only this folder (e.g. v0.2). Empty = all"
-        required: false
-        default: ""
+on: [workflow_dispatch, push]
 permissions:
   contents: write
 jobs:
@@ -24,12 +17,10 @@ jobs:
       - name: Build each version folder
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VER: ${{ inputs.version }}
         run: |
           for d in v*/; do
             T="${d%/}"
             [ -f "$d/build.gradle" ] || continue
-            if [ -n "$VER" ] && [ "$T" != "$VER" ]; then continue; fi
             zip -qr "RtwsBatt-$T-source.zip" "$d"
             gradle -p "$d" assembleDebug || exit 1
             cp "$d/app/build/outputs/apk/debug/app-debug.apk" "RtwsBatt-$T.apk"
