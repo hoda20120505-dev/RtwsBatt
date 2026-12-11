@@ -9,16 +9,21 @@ android {
         versionCode 7
         versionName "0.7"
     }
+    // Signing key comes from GitHub Secrets (environment variables). Without them, the default debug key is used.
     signingConfigs {
         shared {
-            storeFile file("../../keystore/rtws.jks")
-            storePassword "rtwsbatt"
-            keyAlias "rtws"
-            keyPassword "rtwsbatt"
+            if (System.getenv("RTWS_KEYSTORE")) {
+                storeFile file(System.getenv("RTWS_KEYSTORE"))
+                storePassword System.getenv("RTWS_KEY_PASSWORD")
+                keyAlias "rtws"
+                keyPassword System.getenv("RTWS_KEY_PASSWORD")
+            }
         }
     }
     buildTypes {
-        debug { signingConfig signingConfigs.shared }
+        debug {
+            if (System.getenv("RTWS_KEYSTORE")) signingConfig signingConfigs.shared
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
