@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.example.rtwsbatt'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.example.rtwsbatt"
+        minSdk 16
+        targetSdk 34
+        versionCode 7
+        versionName "0.7"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
