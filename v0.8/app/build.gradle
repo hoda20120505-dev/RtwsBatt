@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.example.rtwsbatt'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.example.rtwsbatt"
+        minSdk 16
+        targetSdk 34
+        versionCode 8
+        versionName "0.8"
+    }
+    // Signing key comes from GitHub Secrets (environment variables). Without them, the default debug key is used.
+    signingConfigs {
+        shared {
+            if (System.getenv("RTWS_KEYSTORE")) {
+                storeFile file(System.getenv("RTWS_KEYSTORE"))
+                storePassword System.getenv("RTWS_KEY_PASSWORD")
+                keyAlias "rtws"
+                keyPassword System.getenv("RTWS_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            if (System.getenv("RTWS_KEYSTORE")) signingConfig signingConfigs.shared
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
